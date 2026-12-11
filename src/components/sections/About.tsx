@@ -1,13 +1,36 @@
+import { usePortfolioContent } from '../../context/ContentContext'
 import AnimatedText from '../ui/AnimatedText'
 import SectionLabel from '../ui/SectionLabel'
+
 export default function About() {
+  const { data } = usePortfolioContent()
+  const { about } = data
+
+  if (!about.visible) return null
+
   return (
     <section id="about" className="sec">
-      <SectionLabel index="01">About</SectionLabel>
-      <AnimatedText className="h2" text={'Beyond Code.\nInto Experiences.'} />
+      <SectionLabel index="01">{about.label || 'About'}</SectionLabel>
+      <AnimatedText className="h2" text={about.heading} />
       <div className="cols">
-        <p className="lead">I’m a fictional developer persona who treats the browser as a stage: interfaces that move, respond and feel spatial, while staying fast and readable.</p>
-        <p className="muted">This site is a portfolio concept. The biography is a placeholder — replace it with your own story, and keep claims you can stand behind. I care about the craft between design and engineering: motion that explains, 3D that serves the idea, and code that stays maintainable.</p>
+        <p className="lead">{about.lead}</p>
+        <div>
+          <p className="muted">{about.body}</p>
+          {about.imageUrl && (
+            <img
+              src={about.imageUrl}
+              alt={about.label || 'About'}
+              style={{
+                marginTop: '1.25rem',
+                width: '100%',
+                maxHeight: '320px',
+                objectFit: 'cover',
+                borderRadius: '12px',
+                border: '1px solid var(--bd)',
+              }}
+            />
+          )}
+        </div>
       </div>
     </section>
   )

@@ -1,3 +1,12 @@
+import { usePortfolioContent } from '../../context/ContentContext'
+
 export default function Footer() {
-  return <footer className="footer"><p>© {new Date().getFullYear()} Creative Developer. Portfolio concept — all projects are fictional.</p></footer>
+  const { data } = usePortfolioContent()
+  return (
+    <footer className="footer">
+      <p>
+        © {new Date().getFullYear()} {data.settings.footerText || 'Creative Developer. Portfolio concept — all projects are fictional.'}
+      </p>
+    </footer>
+  )
 }
